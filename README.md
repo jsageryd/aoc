@@ -4,6 +4,9 @@ My solutions to the [Advent of Code](https://adventofcode.com/) puzzles.
 
 Days marked with ★ have visualizations.
 
+## 2026
+- [Day 1: Dusty Shed](2026/day-01)
+
 ## 2025
 - [Day 1: Secret Entrance](2025/day-01)
 - [Day 2: Gift Shop](2025/day-02)
