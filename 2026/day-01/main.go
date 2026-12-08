@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"cmp"
 	"fmt"
+	"maps"
 	"os"
 	"slices"
 	"strconv"
@@ -22,23 +23,21 @@ func main() {
 }
 
 func part1(input []int) int {
-	input = slices.Clone(input)
-
 	freq := make(map[int]int)
 
 	for _, n := range input {
 		freq[n]++
 	}
 
-	slices.SortFunc(input, func(a, b int) int {
+	keys := slices.Collect(maps.Keys(freq))
+
+	slices.SortFunc(keys, func(a, b int) int {
 		return cmp.Compare(freq[b], freq[a])
 	})
 
-	input = slices.Compact(input)
-
 	sum := 1
 
-	for _, n := range input[:min(3, len(input))] {
+	for _, n := range keys[:min(3, len(keys))] {
 		sum *= n
 	}
 
@@ -46,23 +45,21 @@ func part1(input []int) int {
 }
 
 func part2(input []int) int {
-	input = slices.Clone(input)
-
 	freq := make(map[int]int)
 
 	for _, n := range input {
 		freq[n]++
 	}
 
-	slices.SortFunc(input, func(a, b int) int {
+	keys := slices.Collect(maps.Keys(freq))
+
+	slices.SortFunc(keys, func(a, b int) int {
 		return cmp.Compare(freq[a], freq[b])
 	})
 
-	input = slices.Compact(input)
-
 	sum := 1
 
-	for _, n := range input[:min(3, len(input))] {
+	for _, n := range keys[:min(3, len(input))] {
 		sum *= n
 	}
 
